@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Indian Independence Day Virtual Flag Hosting Ceremony - Celebrating the spirit of freedom, unity, and patriotism.">
+    <title>Indian Independence Day Celebration 2026</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/ceremony.css">
+    <link rel="stylesheet" href="styles/fighters.css">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo" id="main-logo" aria-label="Independence Day Home">
+                <div class="logo-icon" role="img" aria-label="Ashoka Chakra icon"></div>
+                <div class="logo-text">
+                    <span class="saffron">Virtual</span> 15 Aug
+                </div>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#ceremony">Flag Ceremony</a></li>
+                    <li><a href="#details">Event Details</a></li>
+                    <li><a href="#message">Message</a></li>
+                    <li><a href="#fighters">Freedom Heroes</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                <!-- Visitor Badge -->
+                <div class="visitor-badge" id="visitor-badge">
+                    <span class="dot"></span>
+                    <span>Salutes: <strong id="visitor-count-val">1,947</strong></span>
+                </div>
+
+                <!-- Admin configuration button -->
+                <button class="btn-secondary" id="toggle-config-btn" style="padding: 0.5rem 1rem;"
+                    aria-label="Configure event settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Canvas Confetti Overlay (Managed by scripts/confetti.js) -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- 1. Hero / Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-tag">
+            <span>🇮🇳 Celebrating India's Independence Day 🇮🇳</span>
+        </div>
+        <h1 id="hero-title">Happy Independence Day</h1>
+        <p class="hero-subtitle">Celebrating the Spirit of Freedom, Unity & Patriotism</p>
+        <div class="hero-date dynamic-event-date">15 August 2026</div>
+
+        <button class="btn-primary" id="start-ceremony-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span>Start Flag Hosting Ceremony</span>
+        </button>
+    </section>
+
+    <!-- 2. Flag Hosting Ceremony Arena -->
+    <section class="ceremony-section" id="ceremony">
+        <div class="section-header">
+            <h2>Flag Hosting Arena</h2>
+            <p>Gather around for the virtual flag-raising event</p>
+        </div>
+
+        <div class="ceremony-arena" id="ceremony-arena">
+            <!-- Countdown Overlay -->
+            <div class="countdown-overlay hidden" id="countdown-overlay">
+                <div class="countdown-content">
+                    <div class="countdown-number" id="countdown-number">3</div>
+                </div>
+            </div>
+
+            <!-- Flagpole structure -->
+            <div class="flagpole-container">
+                <div class="flagpole-dome"></div>
+                <div class="flagpole"></div>
+
+                <!-- Stepped base -->
+                <div class="flagpole-pedestal">
+                    <div class="pedestal-step top"></div>
+                    <div class="pedestal-step middle"></div>
+                    <div class="pedestal-step bottom"></div>
+                </div>
+
+                <!-- Tricolor Flag -->
+                <div class="flag-container" id="indian-flag">
+                    <div class="flag-waving">
+                        <div class="flag-band saffron"></div>
+                        <div class="flag-band white">
+                            <!-- High precision vector Ashoka Chakra -->
+                            <svg class="ashoka-chakra" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+                                role="img" aria-label="Ashoka Chakra">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="#000080" stroke-width="4.5" />
+                                <circle cx="60" cy="60" r="10" fill="#000080" />
+                                <g stroke="#000080" stroke-width="2">
+                                    <line x1="6" y1="60" x2="114" y2="60" />
+                                    <line x1="60" y1="6" x2="60" y2="114" />
+                                    <line x1="22.18" y1="22.18" x2="97.82" y2="97.82" />
+                                    <line x1="22.18" y1="97.82" x2="97.82" y2="22.18" />
+                                    <line x1="13.2" y1="33" x2="106.8" y2="87" />
+                                    <line x1="13.2" y1="87" x2="106.8" y2="33" />
+                                    <line x1="33" y1="13.2" x2="87" y2="106.8" />
+                                    <line x1="33" y1="106.8" x2="87" y2="13.2" />
+                                    <line x1="7.9" y1="46" x2="112.1" y2="74" />
+                                    <line x1="7.9" y1="74" x2="112.1" y2="46" />
+                                    <line x1="46" y1="7.9" x2="74" y2="112.1" />
+                                    <line x1="46" y1="112.1" x2="74" y2="7.9" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="flag-band green"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flag Hoisting Message Greeting -->
+        <div class="vande-mataram-msg hidden" id="vande-mataram-msg">
+            <h2>Vande Mataram 🇮🇳</h2>
+            <p>Saluting the courage and sacrifices of our freedom fighters.</p>
+        </div>
+    </section>
+
+    <!-- 3. National Anthem Section -->
+    <section class="ceremony-section" style="padding-top: 0; min-height: auto;">
+        <div class="anthem-section hidden" id="anthem-section">
+            <div class="anthem-stand-text">
+                <span class="salute" role="img" aria-label="Saluting Hand">🫡</span>
+                <span>Please Stand for the National Anthem</span>
+                <span class="salute" role="img" aria-label="Saluting Hand">🫡</span>
+            </div>
+
+            <!-- Audio visualizer bars -->
+            <div class="audio-equalizer">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <div class="anthem-controls">
+                <button class="anthem-btn" id="play-anthem-btn" aria-label="Play National Anthem">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </button>
+                <button class="anthem-btn hidden" id="pause-anthem-btn" aria-label="Pause National Anthem">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+            </div>
+
+            <audio id="anthem-audio" preload="auto">
+                <source
+                    src="https://raw.githubusercontent.com/VTS-SPACE/HAPPY-INDEPENDENCE-DAY-2025/main/jana_gana_mana.mp3"
+                    type="audio/mp3">
+                <source src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Jana_Gana_Mana_instrumental.ogg"
+                    type="audio/ogg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </section>
+
+    <!-- 4. Event Details Section -->
+    <section class="event-details-section" id="details">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Ceremony Details</h2>
+                <p>Important schedule information for our organization</p>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">🚩</div>
+                    <div class="detail-label">Event Name</div>
+                    <div class="detail-value dynamic-event-title">Flag Hosting Ceremony</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">📅</div>
+                    <div class="detail-label">Date</div>
+                    <div class="detail-value dynamic-event-date">15 August 2026</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">⏰</div>
+                    <div class="detail-label">Time</div>
+                    <div class="detail-value dynamic-event-time">8:00 AM</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">📍</div>
+                    <div class="detail-label">Venue</div>
+                    <div class="detail-value dynamic-event-venue">Main Campus / Organization Premises</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">🎖️</div>
+                    <div class="detail-label">Chief Guest</div>
+                    <div class="detail-value dynamic-chief-guest">Honourable Chief Guest</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon" aria-hidden="true">🏢</div>
+                    <div class="detail-label">Organized By</div>
+                    <div class="detail-value dynamic-organized-by">My Institution</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Patriotic Message Section -->
+    <section class="patriotic-message-section" id="message">
+        <div class="section-container">
+            <div class="message-box">
+                <h3>Our Freedom, Our Responsibility</h3>
+                <p class="message-text">
+                    As we celebrate this auspicious milestone of our Independence, let us reflect on the core pillars
+                    that hold our nation together—Unity, Freedom, and Democracy. Our hard-won freedom is not merely a
+                    privilege to hold, but a profound responsibility to protect. True patriotism lies in our actions as
+                    citizens: respecting our diversity, contributing to national progress, upholding democratic values,
+                    and nurturing an inclusive society. Let us honor the sacrifices of our great freedom fighters by
+                    dedicating ourselves to build an India that is strong, equitable, clean, and prosperous.
+                </p>
+                <div class="message-footer">
+                    <span class="msg-tag unity">Unity</span>
+                    <span class="msg-tag freedom">Freedom</span>
+                    <span class="msg-tag duty">Responsibility</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Freedom Fighters Cards Grid -->
+    <section class="fighters-section" id="fighters">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Pillars of Freedom</h2>
+                <p>Remembering the brave souls who fought for our sovereignty</p>
+            </div>
+
+            <div class="fighters-grid">
+                <!-- Mahatma Gandhi -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/mahatma_gandhi.jpg"
+                            alt="Portrait of Mahatma Gandhi" class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Mahatma Gandhi</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Mahatma Gandhi</h3>
+                        <span class="fighter-title">Father of the Nation</span>
+                        <p class="fighter-contribution">Led India to independence through non-violent civil disobedience
+                            (Satyagraha), organizing mass movements like Dandi March and Quit India.</p>
+                    </div>
+                </article>
+
+                <!-- Subhas Chandra Bose -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/subhas_chandra_bose.jpg" alt="Portrait of Subhas Chandra Bose"
+                            class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Subhas Chandra Bose</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Subhas Chandra Bose</h3>
+                        <span class="fighter-title">Netaji</span>
+                        <p class="fighter-contribution">Formed the Indian National Army (INA) to fight British rule with
+                            armed resistance, inspiring millions with the slogan "Give me blood, and I will give you
+                            freedom!"</p>
+                    </div>
+                </article>
+
+                <!-- Bhagat Singh -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/bhagat_singh.jpg"
+                            alt="Portrait of Bhagat Singh" class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Bhagat Singh</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Bhagat Singh</h3>
+                        <span class="fighter-title">Shaheed</span>
+                        <p class="fighter-contribution">A charismatic revolutionary who sacrificed his life at the young
+                            age of 23. His intellectual writings and fearless acts popularized "Inquilab Zindabad".</p>
+                    </div>
+                </article>
+
+                <!-- Sardar Vallabhbhai Patel -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/sardar_patel.jpg"
+                            alt="Portrait of Sardar Vallabhbhai Patel" class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Sardar Patel</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Sardar Patel</h3>
+                        <span class="fighter-title">Iron Man of India</span>
+                        <p class="fighter-contribution">Played a pivotal role in the freedom struggle and integrated
+                            over 560 princely states into the Indian Union, laying the foundation of a united India.</p>
+                    </div>
+                </article>
+
+                <!-- Rani Lakshmibai -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/rani_lakshmibai.jpg"
+                            alt="Portrait painting of Rani Lakshmibai" class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Rani Lakshmibai</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Rani Lakshmibai</h3>
+                        <span class="fighter-title">Queen of Jhansi</span>
+                        <p class="fighter-contribution">One of the leading figures of the Rebellion of 1857. She fought
+                            heroically on the battlefield, becoming a symbol of resistance against British colonization.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Jawaharlal Nehru -->
+                <article class="fighter-card">
+                    <div class="fighter-img-container">
+                        <img src="images/jawaharlal_nehru.jpg"
+                            alt="Portrait of Jawaharlal Nehru" class="fighter-img" loading="lazy"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="fighter-img-fallback" style="display: none;">Jawaharlal Nehru</div>
+                    </div>
+                    <div class="fighter-info">
+                        <h3 class="fighter-name">Jawaharlal Nehru</h3>
+                        <span class="fighter-title">First Prime Minister</span>
+                        <p class="fighter-contribution">A key leader of the independence movement alongside Gandhi. He
+                            drafted the historic 'Tryst with Destiny' speech and shaped modern India's industrial and
+                            scientific vision.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Interactive Floating Action Buttons -->
+    <div class="fixed-celebration-panel">
+        <button class="jai-hind-btn" id="jai-hind-btn" title="Say Jai Hind!"
+            aria-label="Trigger Jai Hind celebration burst">
+            ✊
+        </button>
+    </div>
+
+    <!-- 8. Administrative Settings Drawer Panel -->
+    <div class="config-drawer" id="config-panel">
+        <div class="config-header">
+            <h3>Event Settings</h3>
+            <button class="close-btn" id="close-config-btn" aria-label="Close settings drawer">&times;</button>
+        </div>
+        <form id="config-form">
+            <div class="config-group">
+                <label for="cfg-title">Event Title</label>
+                <input type="text" id="cfg-title" required>
+            </div>
+
+            <div class="config-group">
+                <label for="cfg-date">Event Date</label>
+                <input type="text" id="cfg-date" required>
+            </div>
+
+            <div class="config-group">
+                <label for="cfg-time">Event Time</label>
+                <input type="text" id="cfg-time" required>
+            </div>
+
+            <div class="config-group">
+                <label for="cfg-venue">Venue</label>
+                <input type="text" id="cfg-venue" required>
+            </div>
+
+            <div class="config-group">
+                <label for="cfg-guest">Chief Guest</label>
+                <input type="text" id="cfg-guest" required>
+            </div>
+
+            <div class="config-group">
+                <label for="cfg-org">Organized By</label>
+                <input type="text" id="cfg-org" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Save
+                Configurations</button>
+        </form>
+    </div>
+
+    <!-- Final / Footer Section -->
+    <footer>
+        <p class="footer-quote">
+            "Let us remember our heroes, celebrate our freedom, and build a stronger India together."
+        </p>
+
+        <div class="footer-decorations">
+            <div class="decor-line"></div>
+            <span>🍊 🕊️ 🍏</span>
+            <div class="decor-line green"></div>
+        </div>
+
+        <div class="footer-bottom">
+            <h2 style="font-size: 1.6rem; color: var(--color-saffron); margin-bottom: 0.2rem;">Happy Independence Day
+                🇮🇳</h2>
+            <h3 style="font-size: 1.1rem; color: var(--color-green); font-weight: 600;">Jai Hind!</h3>
+
+            <div class="footer-credits" style="margin-top: 2rem;">
+                &copy; 2026 | Designed respectfully to celebrate Indian Independence.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/confetti.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

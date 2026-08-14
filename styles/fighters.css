@@ -1,0 +1,124 @@
+/*
+ * Independence Day Web App - Freedom Fighters Grid Style
+ * Clean glassmorphism layout, hover interactions, and grayscale-to-color photo transitions.
+ */
+
+.fighters-section {
+    padding: 8rem 2rem;
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    border-top: 1px solid var(--card-border);
+}
+
+.fighters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.fighter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Card hover animation */
+.fighter-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: rgba(255, 153, 51, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 
+                0 0 15px rgba(255, 153, 51, 0.1), 
+                0 0 15px rgba(19, 136, 8, 0.1);
+}
+
+.fighter-card:hover::before {
+    opacity: 1;
+}
+
+/* Subtle tricolor decorative border at top of card */
+.fighter-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-saffron) 33%, #ffffff 33%, #ffffff 66%, var(--color-green) 66%);
+    z-index: 2;
+}
+
+.fighter-img-container {
+    height: 280px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: #0b0f19;
+}
+
+.fighter-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    filter: grayscale(100%) contrast(1.1);
+    transition: all 0.5s ease;
+}
+
+/* Smooth transition to color on hover */
+.fighter-card:hover .fighter-img {
+    filter: grayscale(0%) contrast(1.0);
+    transform: scale(1.05);
+}
+
+.fighter-img-fallback {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(19, 136, 8, 0.1));
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.fighter-info {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.fighter-name {
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.fighter-title {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--color-saffron);
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
+
+.fighter-contribution {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 300;
+}
